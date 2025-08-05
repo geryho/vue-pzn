@@ -4,5 +4,8 @@
       "@/*": ["./src/*"]
     }
   },
+  "vueCompilerOptions": {
+    "globalTypesPath": "./node_modules/vue"
+  },
   "exclude": ["node_modules", "dist"]
 }

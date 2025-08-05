@@ -1,14 +1,15 @@
 <template>
   <div>
+    <button :class="buttonClass" @click="increment">Increment {{ counter }}</button><br />
     <input placeholder="First Name" type="text" id="firstName" /> <br />
     <input placeholder="Last Name" type="text" id="lastName" /> <br />
     <button :class="buttonClass" @click="sayHello">Say Hello</button>
   </div>
-  <h1>Hello, {{ fullName() }}</h1>
+  <h1>Hello, {{ fullName }}</h1>
 </template>
 
 <script setup>
-import { reactive } from 'vue'
+import { reactive, ref, computed } from 'vue'
 const person = reactive({
   firstName: '',
   lastName: '',
@@ -20,9 +21,16 @@ function sayHello() {
   person.lastName = document.getElementById('lastName').value
 }
 
-function fullName() {
+const fullName = computed((oldValue) => {
   console.log('FullName called')
+  console.log(`oldValue: ${oldValue}`)
   return `${person.firstName} ${person.lastName}`
+})
+
+const counter = ref(0)
+function increment() {
+  console.log('increment called')
+  counter.value++
 }
 </script>
 
